@@ -2660,7 +2660,7 @@ function montarTopo(){
   } else {
     $('#topo-modo').innerHTML = `<div class="faixa-vip">
       <b>⭐ Seja VIP do quiosque</b>
-      <p>Peça pelo celular, sem sair do seu guarda-sol, e receba na areia. Paga tudo de uma vez quando for embora.</p>
+      <p>Peça pelo celular, sem sair do seu lugar, e receba na areia. Paga tudo de uma vez quando for embora.</p>
       <span class="balcao">Abra sua conta no balcão</span></div>`;
   }
 }
@@ -2708,7 +2708,7 @@ function faltando(){
   const { n } = totais();
   if (!n) return 'Adicione pelo menos um item.';
   if (!ped.modo) return 'Escolha: entregar ou retirar.';
-  if (ped.modo === 'entregar' && !ped.gs.trim() && (!ped.lado || !ped.dist)) return 'Diga onde você está (lado e distância) ou o nº do guarda-sol.';
+  if (ped.modo === 'entregar' && (!ped.lado || !ped.dist)) return 'Diga onde você está (lado e distância).';
   if (ped.modo === 'retirar' && !ped.pag) return 'Escolha como vai pagar.';
   return '';
 }
@@ -2735,10 +2735,6 @@ function desenharPainel(){
 
   if (ped.modo === 'entregar') {
     h += `<h4>Onde você está?</h4>
-      <div class="dupla" style="margin-bottom:8px">
-        <input class="campo" id="f-gs" inputmode="numeric" maxlength="4" placeholder="Guarda-sol nº" value="${esc(ped.gs)}">
-        <div class="aviso" style="margin:0;padding:8px 10px;font-size:13px">Se está num guarda-sol nosso, o número já basta.</div>
-      </div>
       <div style="font-size:14px;color:var(--cinza);margin:10px 0 6px">Olhando para o mar, a partir do quiosque:</div>
       <div class="opcoes tres">
         ${op('lado','esquerda','⬅️<br>À esquerda')}
@@ -2750,7 +2746,7 @@ function desenharPainel(){
         ${op('dist','meio','No meio','da areia')}
         ${op('dist','longe','Longe','perto da água')}
       </div>
-      <input class="campo" id="f-ref" style="margin-top:8px" maxlength="80" placeholder="Referência (ex.: guarda-sol azul, canga rosa)" value="${esc(ped.ref)}">
+      <input class="campo" id="f-ref" style="margin-top:8px" maxlength="80" placeholder="Referência (ex.: barraca azul, canga rosa)" value="${esc(ped.ref)}">
       <div class="aviso">💳 Entregas vão direto para a <b>sua conta</b>. Pague no fim do dia ou quando for embora (Pix, cartão ou dinheiro no balcão).</div>`;
   }
   if (ped.modo === 'retirar') {
@@ -2796,7 +2792,7 @@ function mensagem(){
     L.push('🛵 *ENTREGAR*');
     const lado = { esquerda:'À esquerda do quiosque', frente:'Em frente ao quiosque', direita:'À direita do quiosque' }[ped.lado];
     const dist = { perto:'perto do quiosque', meio:'no meio da areia', longe:'longe (perto da água)' }[ped.dist];
-    const onde = [ped.gs.trim() ? 'Guarda-sol nº ' + ped.gs.trim() : '', lado, dist].filter(Boolean).join(' · ');
+    const onde = [lado, dist].filter(Boolean).join(' · ');
     if (onde) L.push('📍 ' + onde);
     if (ped.ref.trim()) L.push('👀 ' + ped.ref.trim());
     L.push('🧾 Vai na minha conta');
