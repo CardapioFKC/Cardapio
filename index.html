@@ -2542,21 +2542,20 @@ const CARDAPIO = [
   { cat:'Cervejas', emo:'🍺', sub:'long neck', itens:[
     { id:'heineken', n:'Heineken', p:22 },
     { id:'heineken-ult', n:'Heineken Ultimate', d:'sem glúten', p:22 },
-    { id:'amstel', n:'Amstel Ultra', p:22 },
+    { id:'amstel', n:'Amstel Ultra', d:'30% menos calorias', p:22 },
     { id:'corona', n:'Corona', p:22 },
   ]},
   { cat:'Drinks', emo:'🍹', itens:[
     { id:'caipirinha', n:'Caipirinha de Limão', p:45 },
     { id:'batida', n:'Caipirinha de Frutas', p:50 },
     { id:'aperol', n:'Aperol Spritz', p:50 },
-    { id:'margarita', n:'Margarita', p:50 },
   ]},
   { cat:'Vinhos e Espumantes', curto:'Vinhos', emo:'🍷', itens:[
     { id:'vinho', n:'Vinho (garrafa)', p:90, adic:'taca' },
     { id:'espumante', n:'Espumante (garrafa)', p:120, adic:'taca' },
   ]},
-  { cat:'Chás', emo:'🍃', itens:[
-    { id:'cha', n:'Chá', d:'sabor novo todo dia', p:20, adic:'gelo' },
+  { cat:'Sucos e Chás', curto:'Sucos/Chás', emo:'🍃', itens:[
+    { id:'cha', n:'Sucos / Chás', d:'sabor novo todo dia', p:20, adic:'gelo' },
   ]},
   { cat:'Água e Refri', curto:'Água/Refri', emo:'🥤', itens:[
     { id:'agua', n:'Água sem gás', p:10, adic:'gelo' },
@@ -2565,23 +2564,22 @@ const CARDAPIO = [
     { id:'coca-zero', n:'Coca-Cola Zero', p:15, adic:'gelo' },
   ]},
   { cat:'Salgados', emo:'🥪', itens:[
-    { id:'sanduba', n:'Sanduba Natural', d:'carne e salada', p:30 },
-    { id:'empadao-frango', n:'Empadão de Frango', p:50 },
-    { id:'empadao-carne', n:'Empadão de Carne', p:50 },
-    { id:'empadao-camarao', n:'Empadão de Camarão', p:60 },
-    { id:'kibe', n:'Kibe de Forno', p:35 },
-    { id:'empanada', n:'Empanada Argentina', p:25 },
+    { id:'sanduba', n:'Sanduba Natural', d:'aprox. 180 g', p:30 },
+    { id:'empadao-frango', n:'Empadão de Frango', d:'400 g', p:50 },
+    { id:'empadao-carne', n:'Empadão de Carne', d:'400 g', p:50 },
+    { id:'empadao-camarao', n:'Empadão de Camarão', d:'400 g', p:60 },
+    { id:'kibe', n:'Kibe de Forno', d:'300 g', p:35 },
+    { id:'empanada', n:'Empanada Argentina', d:'120 g', p:25 },
   ]},
   { cat:'Doces e Petiscos', curto:'Doces', emo:'🍮', itens:[
-    { id:'pudim', n:'Doces Caseiros', d:'pergunte os sabores de hoje', p:25 },
-    { id:'graos', n:'Grãos', p:15 },
-    { id:'snacks', n:'Snacks', p:15 },
+    { id:'pudim', n:'Doces Caseiros', d:'pergunte os sabores e o preço de hoje', p:0, livre:true },
+    { id:'graos', n:'Grãos', d:'100 a 250 g', p:15 },
+    { id:'snacks', n:'Snacks', d:'50 a 100 g', p:15 },
   ]},
   { cat:'Extras', emo:'🧊', itens:[
     { id:'copo-gelo', n:'Copo com gelo', p:10 },
     { id:'taca-desc', n:'Taça descartável', p:5 },
     { id:'cafe', n:'Café', d:'copo', p:10 },
-    { id:'doce-dia', n:'Doce do dia', d:'pergunte o sabor e o preço de hoje', p:0, livre:true },
   ]},
 ];
 
