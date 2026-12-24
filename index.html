@@ -2723,9 +2723,7 @@ function op(campo, valor, html, extra){
 function faltando(){
   const { n } = totais();
   if (!n) return 'Adicione pelo menos um item.';
-  if (!ped.modo) return 'Escolha: entregar ou retirar.';
-  if (ped.modo === 'entregar' && (!ped.lado || !ped.dist)) return 'Diga onde você está (lado e distância).';
-  if (ped.modo === 'retirar' && !ped.pag) return 'Escolha como vai pagar.';
+  /* o resto é opcional (Lucca, 24/12): o cliente pode só confirmar */
   return '';
 }
 function desenharPainel(){
@@ -2743,14 +2741,14 @@ function desenharPainel(){
     ${linhas.join('') || '<p style="color:var(--cinza)">Nenhum item ainda.</p>'}
     <div class="total"><span>Total</span><span>${brl(t)}</span></div>
 
-    <h4>Como você quer?</h4>
+    <h4>Como você quer? <span style="text-transform:none;font-weight:500;color:var(--cinza)">(opcional)</span></h4>
     <div class="opcoes duas">
       ${op('modo','entregar','<span class="big">🛵</span>Entregar para mim','a gente leva até você')}
       ${op('modo','retirar','<span class="big">🏃</span>Vou retirar','busco no balcão')}
     </div>`;
 
   if (ped.modo === 'entregar') {
-    h += `<h4>Onde você está?</h4>
+    h += `<h4>Onde você está? <span style="text-transform:none;font-weight:500;color:var(--cinza)">(opcional)</span></h4>
       <div style="font-size:14px;color:var(--cinza);margin:10px 0 6px">Olhando para o mar, a partir do quiosque:</div>
       <div class="opcoes tres">
         ${op('lado','esquerda','⬅️<br>À esquerda')}
@@ -2766,7 +2764,7 @@ function desenharPainel(){
       <div class="aviso">💳 Entregas vão direto para a <b>sua conta</b>. Pague no fim do dia ou quando for embora (Pix, cartão ou dinheiro no balcão).</div>`;
   }
   if (ped.modo === 'retirar') {
-    h += `<h4>Pagamento</h4>
+    h += `<h4>Pagamento <span style="text-transform:none;font-weight:500;color:var(--cinza)">(opcional)</span></h4>
       <div class="opcoes duas">
         ${op('pag','conta','<span class="big">🧾</span>Na minha conta','paga quando for embora')}
         ${op('pag','pix','<span class="big">⚡</span>Pix agora','manda o comprovante')}
@@ -2812,9 +2810,11 @@ function mensagem(){
     if (onde) L.push('📍 ' + onde);
     if (ped.ref.trim()) L.push('👀 ' + ped.ref.trim());
     L.push('🧾 Vai na minha conta');
-  } else {
+  } else if (ped.modo === 'retirar') {
     L.push('🏃 *VOU RETIRAR NO BALCÃO*');
     L.push(ped.pag === 'pix' ? '⚡ Pago no Pix (mando o comprovante)' : '🧾 Vai na minha conta');
+  } else {
+    L.push('🧾 Vai na minha conta');
   }
   if (ped.obs.trim()) { L.push(''); L.push('📝 ' + ped.obs.trim()); }
   return L.join('\n');
