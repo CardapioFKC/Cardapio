@@ -2536,6 +2536,7 @@ const PIX_NOME = 'Floripa Kite Quiosque';
    adic: adicional que aparece embaixo do item no pedido VIP */
 const ADICIONAIS = {
   gelo: { nome: '+ Copo com gelo', p: 10 },
+  gelo5: { nome: '+ Copo com gelo', p: 5 }, /* água e Coca (Lucca 27/12) */
   taca: { nome: '+ Taça descartável', p: 5 },
 };
 const CARDAPIO = [
@@ -2559,10 +2560,10 @@ const CARDAPIO = [
     { id:'cha', n:'Sucos / Chás', d:'Sucos Vibracionais · sabor novo todo dia', p:20, adic:'gelo' },
   ]},
   { cat:'Água e Refri', curto:'Água/Refri', emo:'🥤', itens:[
-    { id:'agua', n:'Água sem gás', p:10, adic:'gelo' },
-    { id:'agua-gas', n:'Água com gás', p:10, adic:'gelo' },
-    { id:'coca', n:'Coca-Cola', p:15, adic:'gelo' },
-    { id:'coca-zero', n:'Coca-Cola Zero', p:15, adic:'gelo' },
+    { id:'agua', n:'Água sem gás', p:10, adic:'gelo5' },
+    { id:'agua-gas', n:'Água com gás', p:10, adic:'gelo5' },
+    { id:'coca', n:'Coca-Cola', p:15, adic:'gelo5' },
+    { id:'coca-zero', n:'Coca-Cola Zero', p:15, adic:'gelo5' },
   ]},
   { cat:'Salgados', emo:'🥪', itens:[
     { id:'sanduba', n:'Sanduíche Natural Duplo · Atum', d:'salada de atum', p:25 },
